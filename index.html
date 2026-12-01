@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Xerox Inkjet Cost Estimator</title>
+<meta name="description" content="Ink volume and cost estimates for Xerox production inkjet jobs, matched to the Fiery Ink Estimator.">
+<meta name="theme-color" content="#DA291C">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Inkjet Cost">
+<style>
+:root{--xr:#DA291C;--xrd:#A81E14;--ch:#2B2B2B;--g:#6E6E6E;--gl:#9B9B9B;
+--ln:#DCDCDC;--pn:#F7F7F7;--c:#00AEEF;--m:#EC008C;--y:#C9A200;--k:#1A1A1A;
+--ok:#137333;--wn:#B26A00;--bad:#B3261E}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ch);
+font:13px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.n{font-variant-numeric:tabular-nums;text-align:right}
+header{background:var(--xr);color:#fff;padding:18px 24px;display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
+header h1{margin:0;font-size:19px;font-weight:700;letter-spacing:-.2px}
+header .s{font-size:12.5px;opacity:.9}
+header .lg{margin-left:auto;font-size:21px;font-weight:700;letter-spacing:-.5px}
+nav{display:flex;gap:2px;padding:0 24px;border-bottom:1px solid var(--ln);background:var(--pn);flex-wrap:wrap}
+nav button{background:none;border:none;padding:11px 15px;cursor:pointer;font:inherit;font-weight:600;
+color:var(--g);border-bottom:3px solid transparent;margin-bottom:-1px}
+nav button[aria-selected="true"]{color:var(--xr);border-bottom-color:var(--xr)}
+nav button:focus-visible{outline:2px solid var(--xr);outline-offset:-2px}
+main{padding:22px 24px;max-width:1340px}
+.pane[hidden]{display:none}
+h2{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--xr);
+margin:32px 0 12px;padding-bottom:5px;border-bottom:1px solid var(--ln)}
+h2:first-child{margin-top:0}
+.drop{border:2px dashed var(--ln);border-radius:4px;padding:30px 20px;text-align:center;
+background:var(--pn);cursor:pointer;transition:.15s}
+.drop:hover,.drop.over{border-color:var(--xr);background:#FDF3F2}
+.drop strong{display:block;font-size:15px;margin-bottom:4px}
+.drop span{color:var(--g);font-size:12.5px}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:16px}
+label{display:block;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;
+color:var(--g);margin-bottom:5px}
+input[type=number],input[type=text],select{width:100%;padding:7px 9px;border:1px solid var(--ln);
+border-radius:3px;font:inherit;font-variant-numeric:tabular-nums;background:#fff}
+input:focus,select:focus{outline:2px solid var(--xr);outline-offset:-1px;border-color:var(--xr)}
+input[type=range]{width:100%;accent-color:var(--xr)}
+.hint{font-size:11px;color:var(--gl);margin-top:4px;line-height:1.45}
+button.go{background:var(--xr);color:#fff;border:none;padding:9px 18px;border-radius:3px;
+font:inherit;font-weight:700;cursor:pointer}
+button.go:hover{background:var(--xrd)} button.go:disabled{background:var(--gl);cursor:not-allowed}
+button.ghost{background:#fff;color:var(--ch);border:1px solid var(--ln);padding:8px 13px;
+border-radius:3px;font:inherit;font-weight:600;cursor:pointer}
+button.ghost:hover{border-color:var(--xr);color:var(--xr)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:12px}
+.card{border:1px solid var(--ln);border-radius:4px;padding:12px 14px}
+.card.hero{border:2px solid var(--xr)} .card.hero .v{color:var(--xr)}
+.card .l{font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--g)}
+.card .v{font-size:21px;font-weight:700;margin-top:3px;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.card .sub{font-size:10px;color:var(--g);margin-top:2px}
+.runbox{background:var(--pn);border:1px solid var(--ln);border-radius:4px;padding:14px 17px;margin-bottom:16px}
+.runbox .rw{display:flex;gap:15px;align-items:center;flex-wrap:wrap}
+.big{font-size:25px;font-weight:700;color:var(--xr);font-variant-numeric:tabular-nums;
+letter-spacing:-.6px;min-width:145px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.chip{background:#fff;border:1px solid var(--ln);border-radius:3px;padding:4px 10px;
+font-size:11px;cursor:pointer;font-weight:600}
+.chip:hover{border-color:var(--xr);color:var(--xr)}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{color:var(--xr);font-size:10px;letter-spacing:.7px;text-transform:uppercase;padding:8px;
+border-bottom:2px solid var(--xr);text-align:left;font-weight:700}
+th.n{text-align:right}
+td{padding:8px;border-bottom:1px solid #EFEFEF;vertical-align:middle}
+tbody tr:hover{background:#FAFAFA}
+tfoot td{border-top:2px solid var(--xr);border-bottom:none;font-weight:700;padding-top:11px}
+.mut{color:var(--g);font-size:11px}
+.thm{width:42px;border:1px solid var(--ln);display:block}
+.bar{display:flex;height:13px;width:104px;background:#EDEDED;border-radius:2px;overflow:hidden;border:1px solid #E4E4E4}
+.bar i{height:100%} .bar i.c{background:var(--c)} .bar i.m{background:var(--m)}
+.bar i.y{background:var(--y)} .bar i.k{background:var(--k)}
+.svgbox{width:100%;overflow-x:auto} .svgbox svg{width:100%;height:auto;display:block}
+.grid2{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:start}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(275px,1fr));gap:13px}
+.nb{border:1px solid var(--ln);border-radius:4px;padding:12px 14px;font-size:12px}
+.nb h3{margin:0 0 6px;font-size:10px;letter-spacing:.6px;text-transform:uppercase;color:var(--xr)}
+.nb p{margin:0 0 7px} .nb p:last-child{margin:0}
+.note{border-left:3px solid var(--xr);background:#FDF3F2;padding:10px 13px;font-size:12.5px;border-radius:0 3px 3px 0}
+.note.stop{border-color:var(--bad);background:#FCE8E6} .note.ok{border-color:var(--ok);background:#E7F3EA}
+.note > b:first-child{display:block;margin-bottom:3px}
+.tier{font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;
+padding:3px 8px;border-radius:2px;background:#FFF3E0;color:var(--wn);border:1px solid #F0D5A8}
+.tier.t2{background:#E7F3EA;color:var(--ok);border-color:#BBD9C4}
+.prov{font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;
+padding:2px 6px;border-radius:2px;margin-left:6px}
+.prov.Measured{background:#E3EEFB;color:#134F9E} .prov.Spec{background:#E7F3EA;color:var(--ok)}
+.prov.Derived{background:#EFEAF7;color:#5B3E96} .prov.Unverified{background:#FCE8E6;color:var(--bad)}
+.chgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.chgrid .cc{border:1px solid var(--ln);border-radius:3px;padding:8px}
+.chgrid .cc .nm{font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;
+display:flex;align-items:center;gap:5px;margin-bottom:5px}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:13px}
+.hc{border:1px solid var(--ln);border-radius:4px;padding:8px;text-align:center}
+.hc .hw{display:flex;gap:5px;justify-content:center;align-items:flex-start}
+.hc .hw img,.hc .hw svg{width:44px;height:auto;border:1px solid var(--ln)}
+.hc .lb{font-size:10px;font-weight:700;margin-top:6px} .hc .sb{font-size:9.5px;color:var(--g)}
+.scale{display:flex;align-items:center;gap:6px;font-size:9.5px;color:var(--g);margin-top:8px;justify-content:center}
+.scale .sw{height:9px;width:88px;border:1px solid var(--ln);background:linear-gradient(90deg,#F0F0F0,#DA291C,#641412)}
+.bandbar{display:flex;border:1px solid var(--ln);border-radius:3px;overflow:hidden;margin-top:7px}
+.bandbar div{flex:1;padding:8px 10px;font-size:11px;border-right:1px solid var(--ln)}
+.bandbar div:last-child{border-right:none} .bandbar div.on{background:var(--xr);color:#fff;font-weight:700}
+progress{width:100%;height:5px;accent-color:var(--xr);margin-top:10px}
+textarea{width:100%;min-height:100px;border:1px solid var(--ln);border-radius:3px;padding:9px;
+font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
+footer{margin-top:28px;padding-top:13px;border-top:1px solid var(--ln);color:var(--g);font-size:11px}
+.empty{text-align:center;padding:44px 20px;color:var(--gl)}
+@media print{header{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+nav,.drop,.runbox,.row{display:none} body{font-size:10px}}
+@media (max-width:880px){.grid2{grid-template-columns:1fr} main{padding:15px}
+.thm{display:none} .chgrid{grid-template-columns:repeat(2,1fr)} td,th{padding:6px 4px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div><h1>Xerox Inkjet Cost Estimator</h1>
+  <div class="s">Fiery Inkjet v2F emulation, per-ink cost and portfolio analysis in one file</div></div>
+  <span class="tier" id="tier">No data</span>
+  <div class="lg">Xerox</div>
+</header>
+
+<nav role="tablist">
+  <button role="tab" id="tA" aria-selected="true" aria-controls="pA">Analyze</button>
+  <button role="tab" id="tB" aria-selected="false" aria-controls="pB">Portfolio</button>
+  <button role="tab" id="tC" aria-selected="false" aria-controls="pC">Charts</button>
+  <button role="tab" id="tS" aria-selected="false" aria-controls="pS">Supplies In vs Out</button>
+  <button role="tab" id="tD" aria-selected="false" aria-controls="pD">Constants</button>
+  <button role="tab" id="tE" aria-selected="false" aria-controls="pE">Import measured</button>
+</nav>
+
+<main>
+
+<!-- ============ ANALYZE ============ -->
+<div class="pane" id="pA" role="tabpanel" aria-labelledby="tA">
+  <div class="drop" id="drop" tabindex="0" role="button">
+    <strong>Drop PDFs here, or click to choose</strong>
+    <span>Multiple files welcome. Nothing is uploaded &mdash; everything runs in this browser.</span>
+    <input type="file" id="file" accept="application/pdf" multiple hidden>
+  </div>
+
+  <div class="ctl">
+    <div><label>Colour conversion</label>
+      <div class="mono" style="padding:7px 9px;border:1px solid var(--ln);border-radius:3px;background:var(--pn)">Inkjet v2F &middot; Pure Black On</div>
+      <div class="hint">Same output profile and black handling as the Fiery IJP900 queue. CMYK and
+        grayscale black prints black only when the file contains them. No GCR guess.</div></div>
+    <div><label for="scale">Sampling detail</label>
+      <select id="scale"><option value="1">Fast (~72 dpi)</option>
+      <option value="1.5" selected>Standard (~108 dpi)</option>
+      <option value="2.5">Fine (~180 dpi)</option></select>
+      <div class="hint">Standard was used for validation against Fiery. Fine is slower and changes
+        totals by about 1&ndash;2%.</div></div>
+    <div><label for="device">Press</label><select id="device"></select>
+      <div class="hint">Constants load from the registry.</div></div>
+  </div>
+
+  <div class="row">
+    <button class="go" id="run" disabled>Analyze</button>
+    <button class="ghost" id="clear">Clear all</button>
+    <button class="ghost" id="csv" disabled>Export CSV</button>
+    <button class="ghost" id="json" disabled>Export JSON</button>
+    <span id="status" class="hint" style="margin:0"></span>
+  </div>
+  <progress id="prog" value="0" max="100" hidden></progress>
+
+  <div id="csBox" style="margin-top:16px"></div>
+</div>
+
+<!-- ============ PORTFOLIO ============ -->
+<div class="pane" id="pB" role="tabpanel" aria-labelledby="tB" hidden>
+  <div id="pbEmpty" class="empty">Analyze one or more PDFs to populate the portfolio.</div>
+  <div id="pbBody" hidden>
+    <h2>Run length</h2>
+    <div class="runbox">
+      <label for="runL">Impressions per job &mdash; <span id="runlab">1,000</span></label>
+      <div class="rw"><input type="range" id="runL" min="2" max="6.7" step="0.01" value="3">
+      <div class="big" id="runtot">&mdash;</div></div>
+      <div class="chips">
+        <span class="chip" data-n="100">100</span><span class="chip" data-n="1000">1K</span>
+        <span class="chip" data-n="5000">5K</span><span class="chip" data-n="25000">25K</span>
+        <span class="chip" data-n="100000">100K</span><span class="chip" data-n="500000">500K</span>
+        <span class="chip" data-n="1000000">1M</span><span class="chip" data-n="5000000">5M</span></div>
+      <div class="hint" style="margin-top:9px">Ink scales linearly. The usage-rate band does not move &mdash;
+        litres per 100,000 images is a rate, independent of run length.</div>
+    </div>
+    <div class="cards" id="cards"></div>
+    <div id="blockers" style="margin-top:15px"></div>
+
+    <h2>Per job</h2>
+    <div style="overflow-x:auto"><table><thead><tr>
+      <th></th><th>Job</th><th>Sheet</th><th>Coverage</th><th class="n">TAC</th>
+      <th class="n">Ink (ml)</th><th class="n">$ / 1,000 imp</th><th class="n">Job cost ($)</th>
+      <th class="n">Range ($)</th><th class="n">L / 100k imp</th><th>Model</th></tr></thead>
+      <tbody id="rows"></tbody>
+      <tfoot><tr><td colspan="5">PORTFOLIO</td><td class="n" id="fMl"></td><td class="n" id="fK"></td>
+      <td class="n" id="fTot"></td><td class="n" id="fRange"></td><td class="n" id="fLp"></td><td></td></tr></tfoot>
+    </table></div>
+
+    <h2>Usage rate band</h2>
+    <div id="bandBox"></div>
+
+    <h2>Ink density &mdash; where the ink lands</h2>
+    <div id="heat" class="hgrid"></div>
+    <p class="hint" style="max-width:860px">Each cell is total area coverage for that patch of sheet,
+      from the same raster the cost comes from. Pale is bare stock, red is heavy, near-black is 200%+ TAC.</p>
+  </div>
+</div>
+
+<!-- ============ CHARTS ============ -->
+<div class="pane" id="pC" role="tabpanel" aria-labelledby="tC" hidden>
+  <div id="pcEmpty" class="empty">Analyze one or more PDFs to draw the charts.</div>
+  <div id="pcBody" hidden>
+    <h2>Margin of error</h2>
+    <div class="svgbox" id="chBand"></div>
+    <p class="hint" style="max-width:860px">Inner band is the typical error per job against Fiery on 8
+      customer jobs the model never saw (8.8%). Outer band is the worst job seen (21.2%, a spot-colour logo).
+      Quote the centre line for a portfolio; carry the outer band when quoting a single job.</p>
+
+    <h2>Cost by run length</h2>
+    <div class="svgbox" id="chRun"></div>
+
+    <h2>Sensitivity &mdash; what moves the answer most</h2>
+    <div class="svgbox" id="chTor"></div>
+    <p class="hint" style="max-width:860px">Every bar comes from a measured comparison against Fiery,
+      not an assumption. The spot colour bar should shrink once the Spot Color Matching test is run; the
+      Letter/Legal bar applies only when the sheet size is not known.</p>
+
+    <h2>Against Xerox published applications</h2>
+    <div class="svgbox" id="chLadder"></div>
+  </div>
+</div>
+
+
+<!-- ============ SUPPLIES ============ -->
+<div class="pane" id="pS" role="tabpanel" aria-labelledby="tS" hidden>
+  <div id="psEmpty" class="empty">Analyze one or more PDFs to compare supplies models.</div>
+  <div id="psBody" hidden>
+    <h2>Monthly volume &amp; mix</h2>
+    <div class="runbox">
+      <label for="mvol">Impressions per month &mdash; <span id="mvlab">100,000</span></label>
+      <div class="rw"><input type="range" id="mvol" min="3" max="7" step="0.01" value="5">
+        <div class="big" id="mvVerdict">&mdash;</div></div>
+      <div class="chips">
+        <span class="chip mv" data-n="10000">10K</span><span class="chip mv" data-n="50000">50K</span>
+        <span class="chip mv" data-n="100000">100K</span><span class="chip mv" data-n="500000">500K</span>
+        <span class="chip mv" data-n="1000000">1M</span><span class="chip mv" data-n="3000000">3M</span></div>
+      <div class="ctl" style="margin-top:13px">
+        <div><label for="dup">Sided</label><select id="dup">
+          <option value="1">Simplex &mdash; 1 impression per sheet</option>
+          <option value="2">Duplex &mdash; 2 impressions per sheet</option></select>
+          <div class="hint">Duplex counts two meter clicks and two sides of ink.</div></div>
+        <div><label for="esc">Supplies In escalation scenario</label><select id="esc">
+          <option value="0">None &mdash; flat M1 rate</option>
+          <option value="10">+10% on M1</option><option value="25">+25% on M1</option>
+          <option value="50">+50% on M1</option></select>
+          <div class="hint">The CEIG reserves an annual M1 increment where supplies sit in the
+            meter rate. Contract-specific &mdash; model it as a scenario.</div></div>
+      </div>
+    </div>
+    <div class="cards" id="sCards"></div>
+    <div id="sVerdict" style="margin-top:15px"></div>
+
+    <h2>Monthly cost &mdash; both models</h2>
+    <div class="svgbox" id="chSup"></div>
+    <p class="hint" style="max-width:860px">Both lines carry the $232 monthly service base, so at low
+      volume the two models converge &mdash; the base dominates and the supplies decision barely matters.
+      The gap only opens once volume amortises it away.</p>
+
+    <h2>Per job</h2>
+    <div style="overflow-x:auto"><table><thead><tr>
+      <th>Job</th><th>Sheet</th><th class="n">Process dir</th><th>Meters</th><th class="n">Ink-eq. coverage</th>
+      <th class="n">Ink $/imp<br><span style="font-weight:400;text-transform:none;letter-spacing:0">and ml</span></th><th class="n">Out $/imp</th><th class="n">In $/imp</th>
+      <th class="n">Delta $/imp</th><th>Better</th></tr></thead>
+      <tbody id="sRows"></tbody></table></div>
+
+    <h2>Break-even coverage by sheet size</h2>
+    <div class="svgbox" id="chBE"></div>
+    <p class="hint" style="max-width:860px">Below the break-even coverage, Supplies Out wins; above it,
+      Supplies In does. The threshold <b>falls</b> as sheets get larger, because ink scales with area
+      while the click allowance does not scale with it proportionally.</p>
+
+    <h2>Meter rates</h2>
+    <div class="ctl" id="rateGrid" style="margin-top:0"></div>
+    <div class="ctl" style="margin-top:14px">
+      <div><label for="svcBase">Service base $/month</label>
+        <input type="number" id="svcBase" step="0.01" min="0">
+        <div class="hint">Applies to both models, so it cancels in the delta &mdash; but it drives
+          cost per impression at low volume.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CONSTANTS ============ -->
+<div class="pane" id="pD" role="tabpanel" aria-labelledby="tD" hidden>
+  <h2>Fiery emulation ink curve <span class="prov Measured">Measured</span></h2>
+  <p class="hint" style="margin-top:0">Millilitres of ink per m&sup2; at each tone after the Inkjet v2F
+    conversion, fitted to 17 Fiery Ink Estimator targets (Oct 2026). Validated on 8 customer jobs it never
+    saw: typical error 8.8% per job, worst 21.2%.</p>
+  <div style="overflow-x:auto"><table id="curveTbl"></table></div>
+
+  <h2>Legacy total-ink model <span class="prov Measured" id="pTI">Measured</span></h2>
+  <div class="ctl" style="margin-top:0">
+    <div><label for="cTI">Total ink ml/m&sup2; at 100% TAC</label>
+      <input type="number" id="cTI" step="0.0001" min="0">
+      <div class="hint">Used only for jobs imported from the command-line engine. Fitted through origin on
+        8 jobs; 13.4% typical error, 30% worst.</div></div>
+    <div><label for="cBl">Blended rate $/mL</label>
+      <input type="number" id="cBl" step="0.000001" min="0">
+      <div class="hint">Legacy model only. The emulation prices each ink separately.</div></div>
+  </div>
+
+  <h2>Ink price per mL <span class="prov Spec" id="pPR">Spec</span></h2>
+  <p class="hint" style="margin-top:0">From Xerox 3.0 L pricing: Black $236, Cyan/Magenta/Yellow $283 each.
+    Enter zero for any colorant covered by a maintenance contract, per the Fiery convention.</p>
+  <div class="chgrid" id="priceGrid"></div>
+
+
+  <h2>Registry</h2>
+  <div class="row" style="margin-top:0">
+    <button class="ghost" id="loadReg">Load devices.json</button>
+    <button class="ghost" id="saveReg">Save devices.json</button>
+    <button class="ghost" id="resetReg">Reset to defaults</button>
+    <input type="file" id="regFile" accept=".json,application/json" hidden>
+    <span class="hint" id="persist" style="margin:0"></span>
+  </div>
+</div>
+
+<!-- ============ IMPORT ============ -->
+<div class="pane" id="pE" role="tabpanel" aria-labelledby="tE" hidden>
+  <h2>Import Ghostscript-measured coverage</h2>
+  <p class="hint" style="margin-top:0;max-width:820px">The Analyze tab now runs the Fiery Inkjet v2F
+    conversion in the browser and is usually the closest match to Fiery. Use this import for coverage
+    measured with the command-line engine (<span class="mono">inkcost.py</span>); imported jobs are costed with
+    the legacy total-ink model and labelled that way.</p>
+  <p class="mono" style="background:var(--pn);padding:9px;border-radius:3px">python3 inkcost.py FILE.pdf --json</p>
+  <textarea id="jsonIn" placeholder="Paste the JSON output here. Repeat for each file &mdash; each import adds to the portfolio."></textarea>
+  <div class="row">
+    <button class="go" id="applyJson">Add to portfolio</button>
+    <button class="ghost" id="clearJson">Clear box</button>
+    <span id="impStatus" class="hint" style="margin:0"></span>
+  </div>
+</div>
+
+<footer>
+Browser analysis renders each PDF with pdf.js, converts colour through the Fiery Inkjet v2F profile
+(Pure Black On, black-only grays for CMYK and grayscale content), and applies a per-ink curve fitted to the
+Fiery Ink Estimator. Imported Ghostscript coverage uses the legacy total-ink model. All figures are IJP900
+only and exclude maintenance ink, as Fiery does.
+<br><br>Sales support tool for estimating ink use and cost. Figures are estimates, not a price quote.
+Version 2.0 &middot; Fiery calibration October 2026.
+</footer>
+</main>
+
+<script src="vendor/pdf.min.js"></script>
+<script>
+const CH=['C','M','Y','K'];
+const INK={C:'#00AEEF',M:'#EC008C',Y:'#C9A200',K:'#1A1A1A'};
+const PT2=Math.pow(0.0254/72,2);
+const XR='#DA291C',GY='#6E6E6E',LN='#DCDCDC';
+const NX=20;                       // heatmap tiles across
+const $=id=>document.getElementById(id);
+const nz=v=>(v===''||v==null||isNaN(v))?null:Number(v);
+
+const V2={"lut_n":17,"lut_b64":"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","knots":[0,0.1,0.25,0.5,0.75,1.0],"curve":{"C":[0,0.2458,0.6256,1.6503,2.9531,5.2632],"M":[0,0.2016,0.5897,1.4551,2.5305,5.9274],"Y":[0,0.1634,0.5497,1.2272,1.9661,4.6342],"K":[0,0.2184,0.4467,1.1526,1.7776,5.3063]},"profile":"Inkjet v2F - Fiery Edge - Xerox EX IJP900","rgb_source":"sRGB, perceptual (Photographic)","fitted":"Oct 2026 \u00b7 17 Fiery Ink Estimator targets \u00b7 Ghostscript + v2F + GRACoL2013 CRPC6","err_typ":0.088,"err_max":0.212,"provenance":"Measured"};
+const INK_CURVE_DEFAULT={knots:V2.knots,curve:V2.curve,err_typ:V2.err_typ,err_max:V2.err_max,
+  provenance:V2.provenance,fitted:V2.fitted};
+const DEFAULTS={
+ devices:[{id:'ijp900',name:'Xerox IJP900 Production Inkjet',
+   total_ink_ml_per_m2:{value:3.1808,provenance:'Measured'},
+   blended:{value:0.0865,low:0.078667,high:0.094333,provenance:'Derived'},
+   laydown:{C:null,M:null,Y:null,K:null,provenance:'Unverified'},
+   trim:{C:1,M:1,Y:1,K:1,provenance:'Derived'},
+   bands:[{label:'Band 1',min:0,max:6},{label:'Band 2',min:6,max:8},{label:'Band 3',min:8,max:null}],
+   model_err:0.155,
+   ink_curve:INK_CURVE_DEFAULT,
+   max_width_mm:330.2,
+   meters:{m3_process_mm:358.1,m4_process_mm:488.1,m4_double_mm:914,m4_max_mm:1219},
+   supplies_out:{color:0.0035,black:0.0030,color_lg:0.0023,color_xl:0.0046},
+   supplies_in:{color:0.0093,black:0.0058,color_lg:0.0058,color_xl:0.0058},
+   service_base_month:232.00}],
+ ink_prices:{provenance:'Spec',ijp900:{C:0.094333,M:0.094333,Y:0.094333,K:0.078667}}};
+
+const BENCH=[["Insurance Declarations",5.8],["Union State College Ltr",6.7],["Attorney Letter",7.1],
+["Insurance Accident Claim",8.7],["Veritas Medical Claim",10.4],["NFP Aviary Welcome Letter",10.9],
+["NorthGrid Energy Bill",12.1],["Northerland Rewards (B&W)",14.1],["NFP Aviary Member Letter",14.9],
+["NFP Wild Aviary Booklet",16.6],["Northerland Rewards (Color)",19.6],["Bank HELOC Promo",23.3],
+["Auto Group Retention Ltr",24.1],["Align Billing Statement",25.0],["Student Workbook",30.3],
+["Winter Safety Flyer",34.3],["Influenza-A Poster",55.9],["Security Retail Card",96.3],
+["Auto Plans Pamphlet",105.1]];
+
+let REG=JSON.parse(JSON.stringify(DEFAULTS));
+function curveOf(d){return (d&&d.ink_curve&&d.ink_curve.curve)?d.ink_curve:INK_CURVE_DEFAULT;}
+let JOBS=[];              // {name,tier,cs,pages:[{w,h,cov,pres}],tiles,ny,thumb}
+let RUN=1000;
+
+// ---------- persistence (works from disk; blocked in sandboxes) ----------
+function save(){try{localStorage.setItem('ijp900_reg',JSON.stringify(REG));
+  $('persist').textContent='Saved to this browser.';}catch(e){
+  $('persist').textContent='This browser blocks local storage \u2014 save the registry to a file instead.';}}
+function load(){try{const s=localStorage.getItem('ijp900_reg');
+  if(s){REG=JSON.parse(s);REG.devices.forEach(d=>{if(!d.ink_curve)d.ink_curve=INK_CURVE_DEFAULT;});
+    $('persist').textContent='Loaded from this browser.';return true}}catch(e){}
+  return false}
+
+const dev=()=>REG.devices.find(d=>d.id===$('device').value)||REG.devices[0];
+const prices=()=>REG.ink_prices[dev().id]||{};
+
+// ---------- tabs ----------
+[['tA','pA'],['tB','pB'],['tC','pC'],['tS','pS'],['tD','pD'],['tE','pE']].forEach(([t,p])=>{
+  $(t).onclick=()=>{['tA','tB','tC','tS','tD','tE'].forEach(x=>$(x).setAttribute('aria-selected',x===t));
+  ['pA','pB','pC','pS','pD','pE'].forEach(x=>$(x).hidden=(x!==p));};});
+
+// ---------- constants editors ----------
+function grid(el,obj,step,cb){
+  el.innerHTML='';
+  CH.forEach(ch=>{
+    const d=document.createElement('div');d.className='cc';
+    d.innerHTML=`<div class="nm"><span class="dot" style="background:${INK[ch]}"></span>${ch}</div>`;
+    const i=document.createElement('input');i.type='number';i.step=step;i.min='0';i.placeholder='\u2014';
+    i.value=obj[ch]==null?'':obj[ch];i.setAttribute('aria-label',ch);
+    i.oninput=()=>{obj[ch]=nz(i.value);cb();};
+    d.appendChild(i);el.appendChild(d);});
+}
+function buildConstants(){
+  const d=dev();
+  $('cTI').value=d.total_ink_ml_per_m2.value;
+  $('cBl').value=d.blended.value;
+  $('cTI').oninput=()=>{d.total_ink_ml_per_m2.value=nz($('cTI').value);
+    d.total_ink_ml_per_m2.provenance='Derived';touch();};
+  $('cBl').oninput=()=>{d.blended.value=nz($('cBl').value);touch();};
+  grid($('priceGrid'),prices(),'0.000001',touch);
+  const cv=curveOf(d);
+  $('curveTbl').innerHTML='<thead><tr><th>Ink</th>'+cv.knots.slice(1).map(k=>`<th class="n">${Math.round(k*100)}%</th>`).join('')+'</tr></thead><tbody>'
+    +CH.map(ch=>`<tr><td><span class="dot" style="background:${INK[ch]}"></span> ${ch}</td>`+cv.curve[ch].slice(1).map(v=>`<td class="n">${nf(v,4)}</td>`).join('')+'</tr>').join('')+'</tbody>';
+  refreshProv();
+}
+function refreshProv(){
+  const d=dev();
+  $('pTI').textContent=d.total_ink_ml_per_m2.provenance;
+  $('pTI').className='prov '+d.total_ink_ml_per_m2.provenance;
+  const po=CH.every(c=>prices()[c]!=null);
+  $('pPR').textContent=po?REG.ink_prices.provenance:'Unverified';
+  $('pPR').className='prov '+(po?REG.ink_prices.provenance:'Unverified');
+}
+function touch(){save();refreshProv();renderAll();}
+
+$('loadReg').onclick=()=>$('regFile').click();
+$('regFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{try{const j=JSON.parse(r.result);
+    if(!j.devices||!j.ink_prices)throw new Error('missing devices or ink_prices');
+    const d0=j.devices[0];
+    REG={devices:j.devices.map(d=>({id:d.id,name:d.name,
+      total_ink_ml_per_m2:d.total_ink_ml_per_m2||{value:3.1808,provenance:'Measured'},
+      blended:d.blended_rate_for_total_ink_model||d.blended||DEFAULTS.devices[0].blended,
+      laydown:d.laydown_ml_per_m2_at_100pct||d.laydown||{C:null,M:null,Y:null,K:null},
+      trim:d.browser_channel_trim||d.trim||{C:1,M:1,Y:1,K:1},
+      bands:(d.consumable_usage_rate_bands&&d.consumable_usage_rate_bands.bands)||d.bands||DEFAULTS.devices[0].bands,
+      model_err:d.model_err||0.155,
+      ink_curve:d.ink_curve||INK_CURVE_DEFAULT,
+      max_width_mm:d.max_width_mm||DEFAULTS.devices[0].max_width_mm,
+      meters:d.meters||DEFAULTS.devices[0].meters,
+      supplies_out:d.supplies_out||DEFAULTS.devices[0].supplies_out,
+      supplies_in:d.supplies_in||DEFAULTS.devices[0].supplies_in,
+      service_base_month:d.service_base_month!=null?d.service_base_month:DEFAULTS.devices[0].service_base_month})),
+      ink_prices:j.ink_prices};
+    fillDevices();buildConstants();save();renderAll();
+    $('persist').textContent='Registry loaded \u2014 '+REG.devices.length+' device(s).';
+  }catch(err){$('persist').textContent='Could not read that registry: '+err.message;}};
+  r.readAsText(f);};
+$('saveReg').onclick=()=>dl('devices.json',JSON.stringify(REG,null,2),'application/json');
+$('resetReg').onclick=()=>{REG=JSON.parse(JSON.stringify(DEFAULTS));fillDevices();buildConstants();
+  save();renderAll();$('persist').textContent='Reset to defaults.';};
+function fillDevices(){$('device').innerHTML=REG.devices.map(d=>
+  `<option value="${d.id}">${d.name}</option>`).join('');}
+
+// ---------- pdf.js ----------
+const PDFJS_OK=(typeof pdfjsLib!=='undefined');
+if(PDFJS_OK){pdfjsLib.GlobalWorkerOptions.workerSrc=
+ 'vendor/pdf.worker.min.js';}
+let QUEUE=[];
+function say(t){$('status').textContent=t;}
+
+$('drop').onclick=()=>$('file').click();
+$('drop').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('file').click();}};
+['dragover','dragenter'].forEach(t=>$('drop').addEventListener(t,e=>{e.preventDefault();
+  $('drop').classList.add('over');}));
+['dragleave','drop'].forEach(t=>$('drop').addEventListener(t,e=>{e.preventDefault();
+  $('drop').classList.remove('over');}));
+$('drop').addEventListener('drop',e=>take([...e.dataTransfer.files]));
+$('file').onchange=e=>take([...e.target.files]);
+
+function take(fs){
+  if(!PDFJS_OK){say('PDF reader unavailable \u2014 this file needs one online load of pdf.js. '
+    +'You can still paste Ghostscript-measured JSON on the Import tab.');return;}
+  const pdfs=fs.filter(f=>f.type==='application/pdf'||f.name.toLowerCase().endsWith('.pdf'));
+  if(!pdfs.length){say('No PDFs in that selection.');return;}
+  QUEUE=pdfs;$('run').disabled=false;
+  $('drop').querySelector('strong').textContent=
+    pdfs.length===1?pdfs[0].name:pdfs.length+' files ready';
+  say(pdfs.length+' file(s) queued. Press Analyze.');
+}
+$('clear').onclick=()=>{JOBS=[];QUEUE=[];$('run').disabled=true;$('csv').disabled=true;
+  $('json').disabled=true;$('drop').querySelector('strong').textContent='Drop PDFs here, or click to choose';
+  $('csBox').innerHTML='';say('Cleared.');renderAll();};
+
+$('run').onclick=async()=>{
+  if(!QUEUE.length)return;
+  $('run').disabled=true;$('prog').hidden=false;$('prog').value=0;
+  const sc=+$('scale').value;
+  let done=0;
+  try{
+    for(const f of QUEUE){
+      say('Reading '+f.name+' \u2026');
+      const buf=await f.arrayBuffer();
+      let cs={cmyk:0,rgb:0,gray:0,named:0,streams:0};
+      try{cs=await auditPdf(buf.slice(0));}catch(e){cs.error=String(e);}
+      const gates={cmykK:cs.cmyk>0,grayK:cs.gray>0};
+      const pdf=await pdfjsLib.getDocument({data:buf}).promise;
+      const job={name:f.name,tier:1,model:'v2',cs,gates,pages:[],tiles:null,ny:0,thumb:null};
+      for(let n=1;n<=pdf.numPages;n++){
+        const pg=await pdf.getPage(n);
+        const r=await scanPage(pg,sc,gates,n===1);
+        job.pages.push(r.page);
+        if(n===1){job.tiles=r.tiles;job.ny=r.ny;job.thumb=r.thumb;}
+        say(f.name+' \u2014 page '+n+' of '+pdf.numPages);
+        await new Promise(z=>setTimeout(z,0));
+      }
+      JOBS=JOBS.filter(j=>j.name!==job.name);
+      JOBS.push(job);
+      $('prog').value=Math.round(++done/QUEUE.length*100);
+    }
+    say('Done \u2014 '+JOBS.length+' job(s) in portfolio.');
+    $('csv').disabled=false;$('json').disabled=false;
+    QUEUE=[];renderAll();$('tB').click();
+  }catch(err){say('Failed: '+err.message);}
+  finally{$('run').disabled=false;$('prog').hidden=true;}
+};
+
+// ---------- source colour audit ----------
+// pdf.js converts every colour to RGB before its operator list, so it cannot tell CMYK from
+// RGB. This reads the PDF's own content streams, resolving named colour spaces (ICCBased N,
+// Separation, DeviceN, Indexed). Encrypted PDFs cannot be read this way and are flagged.
+async function auditPdf(buf){
+  const u8=new Uint8Array(buf);
+  const latin=a=>{let t='';for(let i=0;i<a.length;i+=0x8000)t+=String.fromCharCode.apply(null,a.subarray(i,i+0x8000));return t;};
+  const s=latin(u8);
+  if(/\/Encrypt\s+\d+\s+\d+\s+R|\/Filter\s*\/Standard/.test(s))return {rgb:0,cmyk:0,gray:0,named:0,streams:0,encrypted:true};
+  async function inflate(bytes){
+    if(typeof DecompressionStream==='undefined')return null;
+    try{
+      const ds=new DecompressionStream('deflate'), w=ds.writable.getWriter();
+      w.write(bytes).catch(()=>{}); w.close().catch(()=>{});
+      const rd=ds.readable.getReader(), parts=[]; let n=0;
+      while(true){let x; try{x=await rd.read();}catch(e){break} if(x.done)break; parts.push(x.value); n+=x.value.length;}
+      if(!n)return null; const o=new Uint8Array(n); let p=0; for(const q of parts){o.set(q,p);p+=q.length;} return o;
+    }catch(e){return null}
+  }
+  const objs={}, streams=[]; const reObj=/(\d+)\s+(\d+)\s+obj\b/g; let m;
+  while((m=reObj.exec(s))){
+    const id=+m[1], st=m.index+m[0].length, end=s.indexOf('endobj',st); if(end<0)break;
+    const body=s.slice(st,end), si=body.search(/(?<!end)stream\r?\n/);
+    if(si<0){objs[id]=body;continue;}
+    const dict=body.slice(0,si); objs[id]=dict;
+    const hdr=body.slice(si).match(/^stream\r?\n/)[0].length, abs=st+si+hdr;
+    const L=dict.match(/\/Length\s+(\d+)(?!\s+\d+\s+R)/);
+    let stop=L?abs+(+L[1]):s.indexOf('endstream',abs);
+    if(!L){while(stop>abs&&(s[stop-1]==='\n'||s[stop-1]==='\r'))stop--;}
+    streams.push({id,dict,bytes:u8.subarray(abs,stop)});
+  }
+  const decoded={};
+  for(const st of streams){
+    if(/\/Subtype\s*\/Image|\/Length1|\/Length2|\/Length3|\/Type\s*\/XRef|\/Type\s*\/Metadata|\/FunctionType/.test(st.dict))continue;
+    let out=null;
+    if(/\/FlateDecode/.test(st.dict)&&!/\/DecodeParms/.test(st.dict))out=await inflate(st.bytes);
+    else if(!/\/Filter/.test(st.dict))out=st.bytes;
+    if(!out)continue; const txt=latin(out);
+    if(/\/Type\s*\/ObjStm/.test(st.dict)){
+      const N=+(st.dict.match(/\/N\s+(\d+)/)||[0,0])[1], F=+(st.dict.match(/\/First\s+(\d+)/)||[0,0])[1];
+      const nums=txt.slice(0,F).trim().split(/\s+/).map(Number);
+      for(let i=0;i<N;i++){const id=nums[2*i],off=nums[2*i+1],nx=i+1<N?nums[2*i+3]:txt.length-F;objs[id]=txt.slice(F+off,F+nx);}
+    } else decoded[st.id]=txt;
+  }
+  function kind(v,depth){
+    if(depth>6||!v)return null; v=v.trim();
+    const ref=v.match(/^(\d+)\s+\d+\s+R/); if(ref)return kind(objs[+ref[1]],depth+1);
+    if(/^\/DeviceRGB|^\/CalRGB|^\[\s*\/CalRGB|^\[\s*\/Lab/.test(v))return 'rgb';
+    if(/^\/DeviceCMYK/.test(v))return 'cmyk';
+    if(/^\/DeviceGray|^\/CalGray|^\[\s*\/CalGray/.test(v))return 'gray';
+    if(/^\[\s*\/(Separation|DeviceN)/.test(v))return 'named';
+    const icc=v.match(/^\[\s*\/ICCBased\s+(\d+)\s+\d+\s+R/);
+    if(icc){const d=objs[+icc[1]]||'',n=+(d.match(/\/N\s+(\d)/)||[0,0])[1];return n===4?'cmyk':n===1?'gray':n===3?'rgb':null;}
+    const idx=v.match(/^\[\s*\/Indexed\s+(\S+(?:\s+\d+\s+R)?)/); if(idx)return kind(idx[1],depth+1);
+    return null;
+  }
+  const names={}; const reCS=/\/ColorSpace\s*<<([\s\S]*?)>>/g;
+  for(const id in objs){const o=objs[id];let c;while((c=reCS.exec(o))){
+    const reEnt=/\/([^\s\/\[<>]+)\s*(\d+\s+\d+\s+R|\[[^\]]*\]|\/[A-Za-z]+)/g;let e;
+    while((e=reEnt.exec(c[1]))){const k=kind(e[2],0);if(k)names[e[1]]=k;}}}
+  const hits={rgb:0,cmyk:0,gray:0,named:0,streams:0};
+  const NUM='[-+]?(?:\\d+\\.?\\d*|\\.\\d+)', E='(?=[\\s\\[\\(\\/<]|$)', B='(?:^|[\\s\\]\\)>])';
+  const reK=new RegExp(`${B}(?:${NUM}\\s+){4}[kK]${E}`,'g'), reRG=new RegExp(`${B}(?:${NUM}\\s+){3}(?:rg|RG)${E}`,'g');
+  const reG=new RegExp(`${B}${NUM}\\s+[gG]${E}`,'g'), reC=/\/([^\s\/\[<>()]+)\s+(?:cs|CS)(?=[\s\[(\/<]|$)/g;
+  for(const id in decoded){
+    const t=decoded[id]; if(!/(?:^|\s)(?:re|f|S|Tj|TJ|Do|BT)(?=\s|$)/.test(t))continue;
+    hits.streams++;
+    hits.cmyk+=(t.match(reK)||[]).length; hits.rgb+=(t.match(reRG)||[]).length; hits.gray+=(t.match(reG)||[]).length;
+    let c; while((c=reC.exec(t))){const n=c[1];
+      const k=n==='DeviceCMYK'?'cmyk':n==='DeviceRGB'?'rgb':n==='DeviceGray'?'gray':(names[n]||'named'); hits[k]++;}
+  }
+  return hits;
+}
+function csVerdict(h){
+  if(h.encrypted)return['encrypted','Derived'];
+  const {cmyk,rgb,gray,named}=h;
+  if(cmyk&&!rgb&&!named)return['cmyk native','Derived'];
+  if(gray&&!cmyk&&!rgb&&!named)return['gray native','Derived'];
+  if(rgb&&!cmyk&&!named)return['rgb native','Derived'];
+  if(named&&!rgb&&!cmyk)return['spot / named','Derived'];
+  if(!cmyk&&!rgb&&!gray&&!named)return['empty','Derived'];
+  return['mixed','Derived'];
+}
+
+// ---------- Fiery Inkjet v2F emulation ----------
+// sRGB -> Inkjet v2F (perceptual, the Fiery RGB setting) through a 17^3 lookup table built from
+// the real profile. Pure Black On: RGB 0,0,0 prints K only. pdf.js renders CMYK (0,0,0,k) as a
+// slightly blue neutral, which is routed to K only when the file contains CMYK; exact neutrals
+// are routed to K only when the file contains DeviceGray (Fiery prints both black only).
+const LUTN=V2.lut_n, LUT=Uint8Array.from(atob(V2.lut_b64),c=>c.charCodeAt(0));
+function lutSep(r,g,b,o){
+  const S=(LUTN-1)/255,x=r*S,y=g*S,z=b*S,i=Math.min(x|0,LUTN-2),j=Math.min(y|0,LUTN-2),k=Math.min(z|0,LUTN-2);
+  const fx=x-i,fy=y-j,fz=z-k;
+  for(let c=0;c<4;c++){let acc=0;
+    for(let dx=0;dx<2;dx++)for(let dy=0;dy<2;dy++)for(let dz=0;dz<2;dz++){
+      acc+=(dx?fx:1-fx)*(dy?fy:1-fy)*(dz?fz:1-fz)*LUT[(((i+dx)*LUTN+(j+dy))*LUTN+(k+dz))*4+c];}
+    o[c]=Math.round(acc);}
+}
+function sepPixel(r,g,b,gates,o){
+  if(r===0&&g===0&&b===0){o[0]=o[1]=o[2]=0;o[3]=255;return;}
+  const dg=g-r,db=b-r;
+  if(gates.cmykK&&dg>=0&&dg<=3&&db>=1&&db<=11&&r<=250){o[0]=o[1]=o[2]=0;o[3]=Math.max(0,Math.min(255,Math.round((255-r)/211*255)));return;}
+  if(gates.grayK&&r===g&&g===b){o[0]=o[1]=o[2]=0;o[3]=255-r;return;}
+  lutSep(r,g,b,o);
+}
+function curveTable(d){
+  const cv=curveOf(d),K=cv.knots;
+  return CH.map(ch=>{const y=cv.curve[ch],a=new Float64Array(256);
+    for(let v=0;v<256;v++){const t=v/255;let i=0;while(i<K.length-2&&t>K[i+1])i++;
+      const f=Math.min(1,Math.max(0,(t-K[i])/(K[i+1]-K[i])));a[v]=y[i]+(y[i+1]-y[i])*f;}return a;});
+}
+
+async function scanPage(page,sc,gates,wantThumb){
+  const vp1=page.getViewport({scale:1}), vp=page.getViewport({scale:sc});
+  const cv=document.createElement('canvas');
+  cv.width=Math.max(1,Math.ceil(vp.width));cv.height=Math.max(1,Math.ceil(vp.height));
+  const cx=cv.getContext('2d',{willReadFrequently:true});
+  cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);
+  await page.render({canvasContext:cx,viewport:vp}).promise;
+  const W=cv.width,H=cv.height;
+  const d=cx.getImageData(0,0,W,H).data, px=W*H;
+  const hist=[0,1,2,3].map(()=>new Float64Array(256));
+  const sum=[0,0,0,0],pres=[0,0,0,0];
+  const ny=Math.max(1,Math.round(NX*H/W));
+  const tiles=new Float64Array(NX*ny), tn=new Float64Array(NX*ny);
+  const cache=new Map(), o=[0,0,0,0];
+  for(let i=0,p=0;i<d.length;i+=4,p++){
+    const r=d[i],g=d[i+1],b=d[i+2];
+    const px_=p%W, py_=(p/W)|0, ti=Math.min(NX-1,(px_*NX/W)|0)+Math.min(ny-1,(py_*ny/H)|0)*NX;
+    tn[ti]++;
+    if(r===255&&g===255&&b===255)continue;
+    const key=(r<<16)|(g<<8)|b; let v=cache.get(key);
+    if(!v){sepPixel(r,g,b,gates,o);v=[o[0],o[1],o[2],o[3]];if(cache.size<200000)cache.set(key,v);}
+    let t=0;
+    for(let c=0;c<4;c++){const x=v[c];if(x>0){hist[c][x]++;sum[c]+=x;pres[c]++;t+=x;}}
+    tiles[ti]+=t/255;
+  }
+  for(let i=0;i<tiles.length;i++)tiles[i]=tiles[i]/Math.max(1,tn[i]);
+  const cov={},pr={};
+  CH.forEach((ch,c)=>{cov[ch]=sum[c]/255/px;pr[ch]=pres[c]/px;});
+  let thumb=null;
+  if(wantThumb){const tc=document.createElement('canvas');
+    const s2=54/W;tc.width=54;tc.height=Math.max(1,Math.round(H*s2));
+    tc.getContext('2d').drawImage(cv,0,0,tc.width,tc.height);
+    thumb=tc.toDataURL('image/png');}
+  page.cleanup();
+  // hist holds pixel counts per 8-bit device level; m2 per pixel converts to area
+  return {page:{w:vp1.width,h:vp1.height,cov,pres:pr,hist:hist.map(h=>Array.from(h)),m2px:Math.pow(0.0254/(72*sc),2)},
+    tiles:Array.from(tiles),ny,thumb};
+}
+
+// ---------- computation ----------
+function calc(job){
+  const d=dev(), TI=d.total_ink_ml_per_m2.value, B=d.blended, P=prices();
+  let area=0,tacArea=0,colour=0,mono=0,blank=0;
+  const cov={C:0,M:0,Y:0,K:0};
+  const v2=job.model==='v2'&&job.pages.every(p=>p.hist);
+  const tab=v2?curveTable(d):null, mlc=[0,0,0,0];
+  job.pages.forEach(p=>{
+    const a=p.w*p.h*PT2;area+=a;
+    const tac=CH.reduce((s,ch)=>s+p.cov[ch],0);
+    tacArea+=tac*a;CH.forEach(ch=>cov[ch]+=p.cov[ch]);
+    const chroma=Math.max(p.pres.C,p.pres.M,p.pres.Y);
+    if(chroma>0)colour++;else if(p.pres.K>0)mono++;else blank++;
+    if(v2)for(let c=0;c<4;c++){let t=0;const h=p.hist[c],a2=tab[c];for(let v=1;v<256;v++)if(h[v])t+=h[v]*a2[v];mlc[c]+=t*p.m2px;}
+  });
+  const np=job.pages.length;
+  CH.forEach(ch=>cov[ch]=cov[ch]/np*100);
+  const tacPct=CH.reduce((s,ch)=>s+cov[ch],0);
+  // The legacy constant was validated on Ghostscript coverage, not on v2F coverage, so it is
+  // only meaningful for imported Ghostscript jobs. Emulated jobs do not report it.
+  const mlLegacy=(!v2&&TI)?tacArea*TI:null;
+  const costLegacy=mlLegacy!=null&&B?mlLegacy*B.value:null;
+  const cv=curveOf(d);
+  let ml,cost,lo,hi,mlCh=null,costCh=null,modelName,err;
+  const priced=CH.every(c=>P[c]!=null);
+  if(v2&&priced){
+    mlCh=Object.fromEntries(CH.map((ch,c)=>[ch,mlc[c]]));
+    costCh=Object.fromEntries(CH.map((ch,c)=>[ch,mlc[c]*P[ch]]));
+    ml=mlc.reduce((a,b)=>a+b,0); cost=CH.reduce((a,ch)=>a+costCh[ch],0);
+    err=cv.err_typ||0.088; lo=cost*(1-err); hi=cost*(1+err); modelName='Fiery v2F emulation';
+  } else {
+    const mlL=TI?tacArea*TI:null; ml=mlL; cost=mlL!=null&&B?mlL*B.value:null; err=d.model_err||0.155;
+    lo=ml!=null&&B?ml*B.low:null; hi=ml!=null&&B?ml*B.high:null; modelName='Legacy total-ink';
+  }
+  // cost-equivalent coverage: the TAC the legacy constant would need to produce this cost.
+  // Keeps the Xerox benchmark ladder and break-even chart on one consistent scale.
+  const eqTac=(cost!=null&&TI&&B&&area)?cost/(area*TI*B.value)*100:tacPct;
+  return {name:job.name,pages:np,tier:job.tier,cs:job.cs,gates:job.gates,area,tacArea,cov,tac:tacPct,eqTac,
+    colour,mono,blank,ml,cost,lo,hi,mlCh,costCh,modelName,err,mlLegacy,costLegacy,
+    lp100k:ml!=null?ml/np*100000/1000:null,
+    w:job.pages[0].w,h:job.pages[0].h,tiles:job.tiles,ny:job.ny,thumb:job.thumb};
+}
+const sheetName=(w,h)=>{const wi=w/72,hi=h/72;
+  const eq=(a,b)=>Math.abs(a-b)<0.15;
+  if(eq(wi,8.5)&&eq(hi,11))return'Letter';if(eq(wi,8.5)&&eq(hi,14))return'Legal';
+  if(eq(wi,11)&&eq(hi,17))return'Tabloid';if(eq(wi,8.27)&&eq(hi,11.69))return'A4';
+  if(eq(wi,12)&&eq(hi,18))return'12\u00d718';if(eq(wi,13)&&eq(hi,19))return'13\u00d719';
+  if(eq(wi,13)&&eq(hi,19.2))return'13\u00d719.2';if(eq(wi,11.69)&&eq(hi,16.54))return'A3';
+  if(Math.max(wi,hi)>19.2)return'Banner '+Math.max(wi,hi).toFixed(0)+'in';
+  return wi.toFixed(1)+'\u00d7'+hi.toFixed(1)+'in';};
+// --- formatters. Currency, counts, volumes and percentages are different
+// quantities and must not share a format. Rates carry 6 dp because a click rate
+// of $0.0035 is meaningless at 2 dp. Raw values go on title= for full precision.
+const nf=(v,dp)=>v.toLocaleString(undefined,{minimumFractionDigits:dp,maximumFractionDigits:dp});
+const usd=(v,dp)=>v==null||isNaN(v)?'\u2014':'$'+nf(v,dp==null?2:dp);   // totals: real money
+const rate=v=>v==null||isNaN(v)?'\u2014':'$'+nf(v,6);                   // $ per impression
+const rate4=v=>v==null||isNaN(v)?'\u2014':'$'+nf(v,4);                  // $ per 1,000
+const cnt=v=>v==null||isNaN(v)?'\u2014':v.toLocaleString(undefined,{maximumFractionDigits:0});
+const vol=v=>v==null||isNaN(v)?'\u2014':(Math.abs(v)>=1000?nf(v,3):nf(v,6));  // millilitres
+const pct=(v,dp)=>v==null||isNaN(v)?'\u2014':nf(v,dp==null?3:dp)+'%';
+const raw=v=>v==null||isNaN(v)?'':String(v);                            // unrounded, for title=
+const f0=cnt;
+
+// ---------- render ----------
+function renderAll(){
+  const has=JOBS.length>0;
+  $('pbEmpty').hidden=has;$('pbBody').hidden=!has;
+  $('pcEmpty').hidden=has;$('pcBody').hidden=!has;
+  const v2=has&&JOBS.every(j=>j.model==='v2'), mixedModels=has&&!v2&&JOBS.some(j=>j.model==='v2');
+  $('tier').textContent=has?(v2?'Fiery v2F emulation':mixedModels?'Mixed models':'Legacy model'):'No data';
+  $('tier').className='tier'+(v2?' t2':'');
+  if(!has){$('csBox').innerHTML='';$('psEmpty').hidden=false;$('psBody').hidden=true;return;}
+  const R=JOBS.map(calc);
+  renderCS(R);renderPortfolio(R);renderCharts(R);renderSupplies(R);
+}
+function renderCS(R){
+  const rows=R.map(r=>{
+    const c=r.cs||{}, [v]=r.tier===2?['imported']:csVerdict(c), g=r.gates||{};
+    const rules=r.tier===2?'legacy model':[g.cmykK?'CMYK black \u2192 K only':'',g.grayK?'gray \u2192 K only':'']
+      .filter(Boolean).join(', ')||'RGB path only';
+    return `<tr><td><b>${r.name.replace(/\.pdf$/i,'')}</b></td><td>${v}</td>
+      <td class="n">${c.rgb||0}</td><td class="n">${c.cmyk||0}</td><td class="n">${c.gray||0}</td><td class="n">${c.named||0}</td>
+      <td class="mut">${rules}</td></tr>`;}).join('');
+  const enc=R.filter(r=>r.cs&&r.cs.encrypted).length, spot=R.filter(r=>r.cs&&r.cs.named>0).length;
+  $('csBox').innerHTML=`<div class="note"><b>Source colour, read from each PDF's content streams</b>
+    Fiery converts RGB through Inkjet v2F and prints CMYK and grayscale black as black only. This tells the
+    emulation which rule applies to each file.${spot?` <br><br>${spot} file${spot>1?'s use':' uses'} spot colours.
+    Fiery matches those from its own spot library; the browser uses the PDF's alternate colour, so blue
+    brand spots can read low in cyan.`:''}${enc?` <br><br>${enc} file${enc>1?'s are':' is'} encrypted, so the
+    source could not be read and only the RGB path applies.`:''}</div>
+    <div style="overflow-x:auto;margin-top:10px"><table><thead><tr><th>Job</th><th>Source</th><th class="n">RGB</th>
+    <th class="n">CMYK</th><th class="n">Gray</th><th class="n">Spot</th><th>Rules applied</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+function renderPortfolio(R){
+  const n=RUN;
+  let tot=0,lo=0,hi=0,ml=0,k1=0,lpTot=0;
+  $('rows').innerHTML=R.map(r=>{
+    const jc=r.cost==null?null:r.cost*n;
+    if(jc!=null){tot+=jc;lo+=r.lo*n;hi+=r.hi*n;ml+=r.ml*n;k1+=r.cost*1000;}
+    if(r.lp100k!=null)lpTot+=r.lp100k;
+    const t=Math.max(r.tac,0.001);
+    const seg=CH.map(ch=>`<i class="${ch.toLowerCase()}" style="width:${r.cov[ch]/t*100}%"></i>`).join('');
+    return `<tr>
+      <td>${r.thumb?`<img class="thm" src="${r.thumb}" alt="">`:''}</td>
+      <td><b>${r.name.replace(/\.pdf$/i,'')}</b><br><span class="mut">${r.pages} pp</span></td>
+      <td>${sheetName(r.w,r.h)}<br><span class="mut">${nf(r.area,6)} m\u00b2</span></td>
+      <td><div class="bar" title="TAC ${pct(r.tac,4)}">${seg}</div></td>
+      <td class="n" title="${raw(r.tac)}">${pct(r.tac,3)}</td>
+      <td class="n" title="${raw(r.ml==null?null:r.ml*n)}">${r.ml==null?'\u2014':vol(r.ml*n)}</td>
+      <td class="n" title="${raw(r.cost==null?null:r.cost*1000)}">${r.cost==null?'\u2014':rate4(r.cost*1000)}</td>
+      <td class="n" title="${raw(jc)}"><b>${jc==null?'\u2014':usd(jc,4)}</b></td>
+      <td class="n mut">${jc==null?'\u2014':usd(r.lo*n,4)+'\u2013'+usd(r.hi*n,4)}</td>
+      <td class="n" title="${raw(r.lp100k)}">${r.lp100k==null?'\u2014':nf(r.lp100k,4)}</td>
+      <td class="mut">${r.modelName==='Legacy total-ink'?'Legacy':'Fiery v2F'}</td></tr>`;}).join('');
+  $('fMl').textContent=vol(ml);$('fMl').title=raw(ml);
+  $('fK').textContent=rate4(k1);$('fK').title=raw(k1);
+  $('fTot').textContent=usd(tot,4);$('fTot').title=raw(tot);
+  $('fRange').textContent=usd(lo,4)+'\u2013'+usd(hi,4);
+  $('fLp').textContent=R.length?nf(lpTot/R.length,4):'';
+
+  $('runtot').textContent=usd(tot,4);$('runlab').textContent=cnt(n);
+  const avgLp=R.length?lpTot/R.length:0;
+  const cols=R.reduce((s,r)=>s+r.colour,0),mons=R.reduce((s,r)=>s+r.mono,0);
+  const chT={C:0,M:0,Y:0,K:0}, chC={C:0,M:0,Y:0,K:0}; let anyCh=false;
+  R.forEach(r=>{if(r.mlCh){anyCh=true;CH.forEach(ch=>{chT[ch]+=r.mlCh[ch]*n;chC[ch]+=r.costCh[ch]*n;});}});
+  $('cards').innerHTML=[
+   card('Portfolio cost',usd(tot,4),'at '+cnt(n)+' impressions each',true),
+   card('Typical error',(curveOf(dev()).err_typ*100).toFixed(1)+'%','per job vs Fiery; worst seen '+(curveOf(dev()).err_max*100).toFixed(1)+'%'),
+   card('Jobs',cnt(R.length),cnt(R.reduce((s,r)=>s+r.pages,0))+' pages'),
+   card('Ink volume',nf(ml/1000,6)+' L',vol(ml)+' ml'),
+   card('Cost / 1,000',rate4(k1),'sum across jobs'),
+   card('Meter split',cnt(cols)+' C / '+cnt(mons)+' K','pages'),
+   card('Avg L/100k',nf(avgLp,4),bandOf(avgLp)?bandOf(avgLp).label:'')].join('')
+   +(anyCh?`<div class="card" style="grid-column:1/-1"><div class="l">Ink by colour, all jobs at ${cnt(n)} impressions</div>
+     <div class="chgrid" style="margin-top:8px">${CH.map(ch=>`<div class="cc"><div class="nm"><span class="dot" style="background:${INK[ch]}"></span>${ch}</div>
+     <div class="n" style="text-align:left;font-weight:700">${usd(chC[ch],4)}</div><div class="mut">${vol(chT[ch])} ml</div></div>`).join('')}</div></div>`:'');
+  const b=bandOf(avgLp);
+  $('bandBox').innerHTML=`<div class="hint">Portfolio averages
+    <b class="n">${nf(avgLp,4)} L per 100,000 images</b>. The band sets an increment to the colour
+    impressions meter under the customer agreement, and does not change with run length.</div>
+    <div class="bandbar">${dev().bands.map(x=>`<div class="${b&&x.label===b.label?'on':''}">
+    ${x.label} \u00b7 ${x.min}\u2013${x.max==null?'\u221e':x.max} L/100k</div>`).join('')}</div>`;
+  const blk=[];
+  if(dev().total_ink_ml_per_m2.value==null)blk.push('Total ink constant is not set \u2014 all volume and cost suppressed.');
+  if(!CH.every(c=>prices()[c]!=null))blk.push('Ink price incomplete \u2014 per-channel cost unavailable.');
+  if(R.some(r=>r.modelName==='Legacy total-ink'))blk.push('Imported jobs use the legacy total-ink model, so they have no per-ink breakdown.');
+  if(R.some(r=>r.cs&&r.cs.named>0))blk.push('Spot colours present. Fiery uses its own spot library; the emulation uses the PDF alternate colour. Expect cyan-heavy brand spots to read low until the Spot Color Matching test is in.');
+  $('blockers').innerHTML=blk.length
+    ?`<div class="note"><b>${blk.length} note${blk.length>1?'s':''} on provenance</b>${blk.map(x=>'\u2022 '+x).join('<br>')}</div>`
+    :`<div class="note ok"><b>All constants populated</b>Figures inherit the provenance of the weakest constant behind them.</div>`;
+  $('heat').innerHTML=R.filter(r=>r.tiles).map(r=>`<div class="hc">
+    <div class="hw">${r.thumb?`<img src="${r.thumb}" alt="">`:''}${heatSVG(r)}</div>
+    <div class="lb">${r.name.replace(/\.pdf$/i,'').slice(0,14)}</div>
+    <div class="sb">TAC ${r.tac.toFixed(2)}%</div></div>`).join('')
+    +(R.some(r=>r.tiles)?`<div class="hc" style="display:flex;flex-direction:column;justify-content:center">
+      <div class="lb">Scale</div><div class="scale"><span>0</span><span class="sw"></span><span>200%</span></div>
+      <div class="sb" style="margin-top:5px">coverage per patch</div></div>`
+    :'<div class="hint">Density maps come from browser measurement; imported Tier 2 data has no raster.</div>');
+}
+function card(l,v,sub,hero){return `<div class="card${hero?' hero':''}"><div class="l">${l}</div>
+  <div class="v">${v}</div>${sub?`<div class="sub">${sub}</div>`:''}</div>`;}
+function bandOf(v){return dev().bands.find(b=>v>=b.min&&(b.max==null||v<b.max));}
+function heatSVG(r){
+  const ny=r.ny,cw=6,W=NX*cw,H=ny*cw;
+  let s=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ink density"><rect width="${W}" height="${H}" fill="#F4F4F4"/>`;
+  for(let j=0;j<ny;j++)for(let i=0;i<NX;i++){
+    const v=r.tiles[i+j*NX];if(v<0.004)continue;
+    const t=Math.min(v/2,1);let R_,G_,B_;
+    if(t<.5){const k=t/.5;R_=240-(240-218)*k;G_=240-(240-41)*k;B_=240-(240-28)*k;}
+    else{const k=(t-.5)/.5;R_=218-118*k;G_=41-21*k;B_=28-14*k;}
+    s+=`<rect x="${i*cw}" y="${j*cw}" width="${cw}" height="${cw}" fill="rgb(${R_|0},${G_|0},${B_|0})"/>`;}
+  return s+'</svg>';
+}
+
+// ---------- charts ----------
+function renderCharts(R){
+  $('chBand').innerHTML=svgBand(R);
+  $('chRun').innerHTML=svgRun(R);
+  $('chTor').innerHTML=svgTornado();
+  $('chLadder').innerHTML=svgLadder(R);
+}
+const lg=Math.log10;
+function svgBand(R){
+  const tot=R.reduce((s,r)=>s+(r.cost||0),0);
+  if(!tot)return '<p class="hint">Cost constants not set.</p>';
+  const v2=R.every(r=>r.modelName!=='Legacy total-ink'), cvv=curveOf(dev());
+  const MIX=v2?(cvv.err_typ||0.088):(dev().blended.high-dev().blended.low)/2/dev().blended.value;
+  const COMB=v2?(cvv.err_max||0.212):Math.sqrt(MIX*MIX+Math.pow(dev().model_err||0.155,2));
+  const W=760,H=380,L=70,Rr=58,T=26,B=44,xlo=1e3,xhi=5e6;
+  const ylo=Math.max(tot*xlo*(1-COMB)*.7,1e-6), yhi=Math.max(tot*xhi*(1+COMB)*1.3,ylo*10);
+  const X=v=>L+(lg(v)-lg(xlo))/(lg(xhi)-lg(xlo))*(W-L-Rr);
+  const Y=v=>H-B-(lg(v)-lg(ylo))/(lg(yhi)-lg(ylo))*(H-B-T);
+  let s=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cost with margin of error"><rect x="${L}" y="${T}" width="${W-L-Rr}" height="${H-T-B}" fill="#FCFCFC" stroke="${LN}"/>`;
+  for(let e=3;e<=6;e++)for(const mt of (e===6?[1,5]:[1,3])){const v=mt*Math.pow(10,e);if(v>xhi)continue;
+    s+=`<line x1="${X(v).toFixed(1)}" y1="${T}" x2="${X(v).toFixed(1)}" y2="${H-B}" stroke="${LN}" stroke-dasharray="2 3"/>`;
+    s+=`<text x="${X(v).toFixed(1)}" y="${H-B+15}" font-size="10" fill="${GY}" text-anchor="middle">${v>=1e6?(v/1e6)+'M':(v/1e3)+'K'}</text>`;}
+  for(let e=Math.floor(lg(ylo)),_g=0;e<=Math.ceil(lg(yhi))&&_g<24;e++,_g++)for(const mt of [1,3]){
+    const v=mt*Math.pow(10,e);if(v<ylo||v>yhi)continue;
+    s+=`<line x1="${L}" y1="${Y(v).toFixed(1)}" x2="${W-Rr}" y2="${Y(v).toFixed(1)}" stroke="${LN}" stroke-dasharray="2 3"/>`;
+    s+=`<text x="${L-7}" y="${(Y(v)+3).toFixed(1)}" font-size="10" fill="${GY}" text-anchor="end">${v>=1000?'$'+f0(v/1000)+'K':v>=1?'$'+f0(v):'$'+v.toFixed(2)}</text>`;}
+  [[COMB,.13],[MIX,.22]].forEach(([f,o])=>{
+    s+=`<polygon points="${X(xlo).toFixed(1)},${Y(tot*xlo*(1+f)).toFixed(1)} ${X(xhi).toFixed(1)},${Y(tot*xhi*(1+f)).toFixed(1)} ${X(xhi).toFixed(1)},${Y(tot*xhi*(1-f)).toFixed(1)} ${X(xlo).toFixed(1)},${Y(tot*xlo*(1-f)).toFixed(1)}" fill="${XR}" opacity="${o}"/>`;});
+  s+=`<line x1="${X(xlo).toFixed(1)}" y1="${Y(tot*xlo).toFixed(1)}" x2="${X(xhi).toFixed(1)}" y2="${Y(tot*xhi).toFixed(1)}" stroke="${XR}" stroke-width="2.5"/>`;
+  const mk=X(RUN);
+  if(RUN>=xlo&&RUN<=xhi){s+=`<line x1="${mk.toFixed(1)}" y1="${T}" x2="${mk.toFixed(1)}" y2="${H-B}" stroke="#134F9E" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+    s+=`<circle cx="${mk.toFixed(1)}" cy="${Y(tot*RUN).toFixed(1)}" r="4.5" fill="#134F9E"/>`;}
+  s+=`<text x="${L}" y="${T-9}" font-size="11" fill="${XR}" font-weight="700">PORTFOLIO INK COST \u2014 WITH MARGIN OF ERROR</text>`;
+  s+=`<text x="${(L+W-Rr)/2}" y="${H-6}" font-size="10" fill="${GY}" text-anchor="middle">impressions per job (log)</text>`;
+  [['estimate',1],['\u00b1'+(MIX*100).toFixed(1)+(v2?'% typical job':'% channel mix'),.22],['\u00b1'+(COMB*100).toFixed(1)+(v2?'% worst job seen':'% combined'),.13]]
+    .forEach(([t,o],i)=>{const y=T+15+i*15;
+    s+=`<rect x="${W-Rr-112}" y="${y-8}" width="11" height="9" fill="${XR}" opacity="${o}"/>`;
+    s+=`<text x="${W-Rr-97}" y="${y}" font-size="9.5" fill="${GY}">${t}</text>`;});
+  return s+'</svg>';
+}
+function svgRun(R){
+  const rs=R.filter(r=>r.cost!=null).sort((a,b)=>b.cost-a.cost);
+  if(!rs.length)return '<p class="hint">Cost constants not set.</p>';
+  const W=760,H=360,L=70,Rr=140,T=26,B=44,xlo=1e3,xhi=1e6;
+  const ylo=Math.max(rs[rs.length-1].cost*xlo*.8,1e-6), yhi=Math.max(rs[0].cost*xhi*1.2,ylo*10);
+  const X=v=>L+(lg(v)-lg(xlo))/(lg(xhi)-lg(xlo))*(W-L-Rr);
+  const Y=v=>H-B-(lg(v)-lg(ylo))/(lg(yhi)-lg(ylo))*(H-B-T);
+  const PAL=['#DA291C','#00AEEF','#EC008C','#C9A200','#137333','#5B3E96','#B26A00','#134F9E'];
+  let s=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cost by run length"><rect x="${L}" y="${T}" width="${W-L-Rr}" height="${H-T-B}" fill="#FCFCFC" stroke="${LN}"/>`;
+  for(let e=3;e<=6;e++){const v=Math.pow(10,e);
+    s+=`<line x1="${X(v).toFixed(1)}" y1="${T}" x2="${X(v).toFixed(1)}" y2="${H-B}" stroke="${LN}" stroke-dasharray="2 3"/>`;
+    s+=`<text x="${X(v).toFixed(1)}" y="${H-B+15}" font-size="10" fill="${GY}" text-anchor="middle">${f0(v)}</text>`;}
+  for(let e=Math.floor(lg(ylo)),_g=0;e<=Math.ceil(lg(yhi))&&_g<24;e++,_g++)for(const mt of [1,3]){
+    const v=mt*Math.pow(10,e);if(v<ylo||v>yhi)continue;
+    s+=`<line x1="${L}" y1="${Y(v).toFixed(1)}" x2="${W-Rr}" y2="${Y(v).toFixed(1)}" stroke="${LN}" stroke-dasharray="2 3"/>`;
+    s+=`<text x="${L-7}" y="${(Y(v)+3).toFixed(1)}" font-size="10" fill="${GY}" text-anchor="end">${v>=1?'$'+f0(v):'$'+v.toFixed(2)}</text>`;}
+  rs.slice(0,8).forEach((r,i)=>{
+    s+=`<polyline points="${X(xlo).toFixed(1)},${Y(r.cost*xlo).toFixed(1)} ${X(xhi).toFixed(1)},${Y(r.cost*xhi).toFixed(1)}" fill="none" stroke="${PAL[i%8]}" stroke-width="2"/>`;
+    s+=`<text x="${W-Rr+6}" y="${(Y(r.cost*xhi)+3).toFixed(1)}" font-size="9.5" fill="${PAL[i%8]}" font-weight="700">${r.name.replace(/\.pdf$/i,'').slice(0,16)}</text>`;});
+  s+=`<text x="${L}" y="${T-9}" font-size="11" fill="${XR}" font-weight="700">INK COST vs RUN LENGTH</text>`;
+  s+=`<text x="${(L+W-Rr)/2}" y="${H-6}" font-size="10" fill="${GY}" text-anchor="middle">impressions (log)</text>`;
+  return s+'</svg>';
+}
+function svgTornado(){
+  const cvv=curveOf(dev()), TYP=(cvv.err_typ||0.088)*100;
+  const V=[['Sheet size \u2014 Letter vs Legal',-27.4,0,'only when sheet size is uncertain'],
+    ['Spot colour library',-21.2,0,'Fiery spot matching vs PDF alternate; worst job 852882'],
+    ['Ink model, per job',-TYP,TYP,'typical error on 8 unseen jobs vs Fiery'],
+    ['Ink price \u2014 contract variance',-10,10,'list price only'],
+    ['Fiery readings, 2 decimals',-5,5,'one copy at 0.01 ml; 40-page targets will tighten this'],
+    ['Rendering intent, RGB',-2,2,'perceptual vs relative through Inkjet v2F']]
+    .sort((a,b)=>(Math.abs(b[1])+Math.abs(b[2]))-(Math.abs(a[1])+Math.abs(a[2])));
+  const W=760,rh=34,L=286,Rr=54,T=44,H=T+V.length*rh+30,mx=30;
+  const cx=L+(W-L-Rr)/2, X=p=>cx+p/mx*((W-L-Rr)/2);
+  let s=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sensitivity tornado">`;
+  s+=`<text x="0" y="13" font-size="11" fill="${XR}" font-weight="700">WHICH ASSUMPTION MOVES THE COST MOST</text>`;
+  s+=`<text x="0" y="27" font-size="9.5" fill="${GY}">effect on total ink cost, percent</text>`;
+  for(const t of [-30,-20,-10,0,10,20,30]){
+    s+=`<line x1="${X(t).toFixed(1)}" y1="${T-6}" x2="${X(t).toFixed(1)}" y2="${H-22}" stroke="${LN}" stroke-dasharray="2 3"/>`;
+    s+=`<text x="${X(t).toFixed(1)}" y="${H-8}" font-size="9.5" fill="${GY}" text-anchor="middle">${t>0?'+':''}${t}%</text>`;}
+  s+=`<line x1="${X(0).toFixed(1)}" y1="${T-6}" x2="${X(0).toFixed(1)}" y2="${H-22}" stroke="${GY}" stroke-width="1.5"/>`;
+  V.forEach(([n,lo,hi,note],i)=>{const y=T+i*rh;
+    [[lo,'#134F9E'],[hi,XR]].forEach(([v,col])=>{if(Math.abs(v)<0.05)return;
+      const x0=Math.min(X(0),X(v)),x1=Math.max(X(0),X(v));
+      s+=`<rect x="${x0.toFixed(1)}" y="${y}" width="${Math.max(x1-x0,1.5).toFixed(1)}" height="14" fill="${col}" opacity=".82" rx="1"/>`;});
+    s+=`<text x="${L-10}" y="${y+11}" font-size="10" fill="#2B2B2B" text-anchor="end" font-weight="600">${n}</text>`;
+    s+=`<text x="${L-10}" y="${y+23}" font-size="8.5" fill="${GY}" text-anchor="end">${note}</text>`;});
+  return s+'</svg>';
+}
+function svgLadder(R){
+  const items=BENCH.map(([n,t])=>[n,t,'x'])
+    .concat(R.map(r=>[r.name.replace(/\.pdf$/i,''),r.eqTac,'c']))
+    .sort((a,b)=>a[1]-b[1]);
+  const rh=17,W=760,L=232,Rr=54,H=items.length*rh+56;
+  const mx=Math.max(...items.map(i=>i[1]))*1.05||1;
+  let s=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TAC ladder">`;
+  s+=`<text x="0" y="13" font-size="11" fill="${XR}" font-weight="700">TOTAL AREA COVERAGE \u2014 YOUR FILES vs XEROX PUBLISHED APPLICATIONS</text>`;
+  s+=`<text x="0" y="27" font-size="9.5" fill="${GY}">ink-equivalent coverage on one scale &#183; red = analyzed here &#183; grey = Applications Kit 743P00900</text>`;
+  items.forEach(([n,t,k],i)=>{const y=40+i*rh,w=(t/mx)*(W-L-Rr);
+    s+=`<text x="${L-7}" y="${y+9}" font-size="9.5" fill="${k==='c'?'#2B2B2B':GY}" text-anchor="end" font-weight="${k==='c'?700:400}">${n.slice(0,40)}</text>`;
+    s+=`<rect x="${L}" y="${y+1}" width="${Math.max(w,1).toFixed(1)}" height="11" fill="${k==='c'?XR:'#C4C4C4'}" rx="1"/>`;
+    s+=`<text x="${(L+w+5).toFixed(1)}" y="${y+10}" font-size="9.5" fill="${GY}">${nf(t,2)}%</text>`;});
+  return s+'</svg>';
+}
+
+
+// ================= SUPPLIES IN vs OUT =================
+let MVOL=100000;
+const MM=pt=>pt/72*25.4;
+
+// Process direction is decided by the press, not the operator. Max paper width is
+// 330.2 mm, so any sheet whose long edge exceeds that CANNOT feed long-edge and is
+// forced short-edge, putting its long dimension in the process direction.
+function processDir(wPt,hPt){
+  const a=MM(wPt),b=MM(hPt),short=Math.min(a,b),long=Math.max(a,b);
+  const maxW=dev().max_width_mm||330.2;
+  return long<=maxW?{mm:short,feed:'LEF'}:{mm:long,feed:'SEF'};
+}
+// Meters are ADDITIVE, per the CEIG: a large colour sheet clicks M1 AND M3.
+function meters(wPt,hPt,isColor){
+  const M=dev().meters, pd=processDir(wPt,hPt);
+  const r={m1:0,m2:0,m3:0,m4:0,pd:pd.mm,feed:pd.feed};
+  if(isColor)r.m1=1; else r.m2=1;
+  if(isColor&&pd.mm>=M.m3_process_mm)r.m3=1;
+  if(pd.mm>=M.m4_process_mm){                       // mono OR colour
+    r.m4=(pd.mm>=M.m4_double_mm&&pd.mm<=M.m4_max_mm)?2:1;}
+  return r;
+}
+function clickCost(m,rates){
+  return m.m1*rates.color + m.m2*rates.black + m.m3*rates.color_lg + m.m4*rates.color_xl;
+}
+// Per-impression economics for one job.
+function supplies(r){
+  const d=dev(), OUT=d.supplies_out, IN=d.supplies_in;
+  const esc=1+(+$('esc').value)/100;
+  const IN_esc={...IN,color:IN.color*esc};
+  const isColor=r.colour>0;
+  const m=meters(r.w,r.h,isColor);
+  // UNITS: r.ml is millilitres, r.cost is dollars. The click rates are dollars,
+  // so ink must be converted to dollars before it is added to them. Adding ml to
+  // $ silently produced a ~3x overstatement before this was caught.
+  const inkImp=r.cost==null?null:r.cost/r.pages;      // $ per impression
+  const inkMlImp=r.ml==null?null:r.ml/r.pages;        // ml per impression
+  const outClick=clickCost(m,OUT), inClick=clickCost(m,IN_esc);
+  return {m,isColor,inkImp,inkMlImp,outClick,inClick,
+    out:inkImp==null?null:outClick+inkImp,
+    in:inClick,
+    allowance:inClick-outClick,
+    beTac:beTAC(r,m,inClick-outClick)};
+}
+// Break-even TAC: coverage at which ink exactly consumes the click allowance.
+function beTAC(r,m,allowance){
+  const d=dev(),TI=d.total_ink_ml_per_m2.value,B=d.blended;
+  if(!TI||!B)return null;
+  const area=r.w*r.h*PT2;
+  const perTac=area*TI*B.value;         // $ per impression per 1.0 of TAC
+  return perTac>0?allowance/perTac*100:null;
+}
+function renderSupplies(R){
+  const has=R.length>0;
+  $('psEmpty').hidden=has;$('psBody').hidden=!has;
+  if(!has)return;
+  const d=dev(),dup=+$('dup').value,base=d.service_base_month||0;
+  const S=R.map(r=>({r,s:supplies(r)}));
+  // portfolio average per impression, weighted equally across jobs
+  const valid=S.filter(x=>x.s.out!=null);
+  const avgOut=valid.length?valid.reduce((a,x)=>a+x.s.out,0)/valid.length:0;
+  const avgIn=valid.length?valid.reduce((a,x)=>a+x.s.in,0)/valid.length:0;
+  const mOut=base+avgOut*MVOL, mIn=base+avgIn*MVOL;
+  const win=mOut<mIn?'Out':'In';
+  const gap=Math.abs(mOut-mIn), gapPct=Math.min(mOut,mIn)>0?gap/Math.max(mOut,mIn)*100:0;
+  $('mvlab').textContent=cnt(MVOL);
+  $('mvVerdict').textContent='Supplies '+win;
+  $('sCards').innerHTML=[
+    card('Supplies Out',usd(mOut,4),'per month, incl. base',win==='Out'),
+    card('Supplies In',usd(mIn,4),'per month, incl. base',win==='In'),
+    card('Monthly delta',usd(gap,4),nf(gapPct,3)+'% cheaper'),
+    card('Annual delta',usd(gap*12,4),'same mix'),
+    card('Out $/impression',rate(avgOut),'ink + clicks',false),
+    card('In $/impression',rate(avgIn),'clicks only',false)].join('');
+  const bes=S.map(x=>x.s.beTac).filter(v=>v!=null);
+  const beRange=bes.length?nf(Math.min(...bes),3)+'\u2013'+nf(Math.max(...bes),3)+'%':'n/a';
+  const avgTac=R.reduce((a,r)=>a+r.eqTac,0)/R.length;
+  $('sVerdict').innerHTML=`<div class="note ${win==='Out'?'ok':''}">
+    <b>Supplies ${win} is cheaper by ${usd(gap,4)}/month (${usd(gap*12,4)}/year) at ${cnt(MVOL)} impressions</b>
+    This mix averages <b>${pct(avgTac,4)}</b> ink-equivalent coverage against a break-even of <b>${beRange}</b>.
+    ${avgTac<Math.min(...bes)?'Comfortably below break-even \u2014 the customer is paying for ink they are not using under Supplies In.'
+      :avgTac>Math.max(...bes)?'Above break-even \u2014 heavy coverage makes the all-inclusive rate the better buy.'
+      :'Straddling break-even \u2014 the answer depends on job mix, so check the per-job table.'}
+    ${+$('esc').value>0?'<br><br>Includes a '+$('esc').value+'% M1 escalation scenario on Supplies In.':''}
+    ${dup===2?'<br><br>Duplex: each sheet counts 2 impressions and 2 sides of ink.':''}</div>`;
+  $('sRows').innerHTML=S.map(({r,s})=>{
+    const mlist=[s.m.m1?'M1':'',s.m.m2?'M2':'',s.m.m3?'M3':'',s.m.m4?('M4\u00d7'+s.m.m4):'']
+      .filter(Boolean).join(' + ');
+    const delta=s.out==null?null:s.in-s.out;
+    const better=delta==null?'\u2014':(delta>0?'Out':'In');
+    return `<tr><td><b>${r.name.replace(/\.pdf$/i,'').slice(0,20)}</b></td>
+      <td>${sheetName(r.w,r.h)}</td>
+      <td class="n" title="${raw(s.m.pd)}">${nf(s.m.pd,2)} mm<br><span class="mut">${s.m.feed}</span></td>
+      <td>${mlist}<br><span class="mut">${s.isColor?'colour':'mono'}</span></td>
+      <td class="n" title="${raw(r.eqTac)}">${pct(r.eqTac,3)}<br><span class="mut">BE ${s.beTac==null?'\u2014':pct(s.beTac,3)}</span></td>
+      <td class="n" title="${raw(s.inkImp)}">${rate(s.inkImp)}<br><span class="mut">${s.inkMlImp==null?'':nf(s.inkMlImp,6)+' ml'}</span></td>
+      <td class="n" title="${raw(s.out)}">${rate(s.out)}</td>
+      <td class="n" title="${raw(s.in)}">${rate(s.in)}</td>
+      <td class="n" title="${raw(delta)}"><b>${delta==null?'\u2014':(delta>0?'+':'')+rate(delta).replace('$','$')}</b></td>
+      <td><span class="cls" style="font-size:10px;font-weight:700;padding:2px 7px;border-radius:2px;
+        background:${better==='Out'?'#E7F3EA':'#FCE8E6'};color:${better==='Out'?'#137333':'#B3261E'}">
+        ${better}</span></td></tr>`;}).join('');
+  $('chSup').innerHTML=svgSupplies(avgOut,avgIn,base);
+  $('chBE').innerHTML=svgBreakeven(R);
+  buildRates();
+}
+function svgSupplies(avgOut,avgIn,base){
+  if(!avgOut)return '<p class="hint">Ink constants not set.</p>';
+  const W=760,H=360,L=76,Rr=110,T=26,B=44,xlo=1e4,xhi=3e6;
+  const ylo=Math.max(base*.8,Math.max(avgOut,avgIn)*xlo*.5,0.01);  // never 0: lg(0) is -Infinity
+  const yhi=(base+Math.max(avgOut,avgIn)*xhi)*1.2;
+  const X=v=>L+(lg(v)-lg(xlo))/(lg(xhi)-lg(xlo))*(W-L-Rr);
+  const Y=v=>H-B-(lg(v)-lg(ylo))/(lg(yhi)-lg(ylo))*(H-B-T);
+  let s=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Monthly cost, both supplies models"><rect x="${L}" y="${T}" width="${W-L-Rr}" height="${H-T-B}" fill="#FCFCFC" stroke="${LN}"/>`;
+  for(let e=4;e<=6;e++)for(const mt of [1,3]){const v=mt*Math.pow(10,e);if(v<xlo||v>xhi)continue;
+    s+=`<line x1="${X(v).toFixed(1)}" y1="${T}" x2="${X(v).toFixed(1)}" y2="${H-B}" stroke="${LN}" stroke-dasharray="2 3"/>`;
+    s+=`<text x="${X(v).toFixed(1)}" y="${H-B+15}" font-size="10" fill="${GY}" text-anchor="middle">${v>=1e6?(v/1e6)+'M':(v/1e3)+'K'}</text>`;}
+  for(let e=Math.floor(lg(ylo)),_g=0;e<=Math.ceil(lg(yhi))&&_g<24;e++,_g++)for(const mt of [1,3]){
+    const v=mt*Math.pow(10,e);if(v<ylo||v>yhi)continue;
+    s+=`<line x1="${L}" y1="${Y(v).toFixed(1)}" x2="${W-Rr}" y2="${Y(v).toFixed(1)}" stroke="${LN}" stroke-dasharray="2 3"/>`;
+    s+=`<text x="${L-7}" y="${(Y(v)+3).toFixed(1)}" font-size="10" fill="${GY}" text-anchor="end">$${v>=1000?f0(v/1000)+'K':f0(v)}</text>`;}
+  const pts=(rate,col,lab)=>{
+    let d='';
+    for(let i=0;i<=40;i++){const v=Math.pow(10,lg(xlo)+(lg(xhi)-lg(xlo))*i/40);
+      d+=(i?' ':'')+X(v).toFixed(1)+','+Y(base+rate*v).toFixed(1);}
+    let o=`<polyline points="${d}" fill="none" stroke="${col}" stroke-width="2.5"/>`;
+    o+=`<text x="${W-Rr+6}" y="${(Y(base+rate*xhi)+4).toFixed(1)}" font-size="10" fill="${col}" font-weight="700">${lab}</text>`;
+    return o;};
+  s+=pts(avgIn,'#134F9E','Supplies In');
+  s+=pts(avgOut,XR,'Supplies Out');
+  const mk=X(Math.max(xlo,Math.min(xhi,MVOL)));
+  s+=`<line x1="${mk.toFixed(1)}" y1="${T}" x2="${mk.toFixed(1)}" y2="${H-B}" stroke="#2B2B2B" stroke-dasharray="4 3"/>`;
+  s+=`<text x="${L}" y="${T-9}" font-size="11" fill="${XR}" font-weight="700">MONTHLY COST \u2014 SUPPLIES OUT vs SUPPLIES IN</text>`;
+  s+=`<text x="${(L+W-Rr)/2}" y="${H-6}" font-size="10" fill="${GY}" text-anchor="middle">impressions per month (log) \u00b7 both include the $${base.toFixed(0)} service base</text>`;
+  return s+'</svg>';
+}
+function svgBreakeven(R){
+  const d=dev(),TI=d.total_ink_ml_per_m2.value,B=d.blended;
+  if(!TI||!B)return '<p class="hint">Ink constants not set.</p>';
+  const SIZES=[['Letter 8.5\u00d711',612,792],['Legal 8.5\u00d714',612,1008],
+    ['Tabloid 11\u00d717',792,1224],['13\u00d719',936,1368],['13\u00d719.2',936,1382.4]];
+  const rows=SIZES.map(([n,w,h])=>{
+    const m=meters(w,h,true), allow=clickCost(m,d.supplies_in)-clickCost(m,d.supplies_out);
+    const area=w*h*PT2, be=allow/(area*TI*B.value)*100;
+    const mm=[m.m1?'M1':'',m.m3?'M3':'',m.m4?'M4\u00d7'+m.m4:''].filter(Boolean).join('+');
+    return {n,be,mm,pd:m.pd};});
+  const files=R.map(r=>({n:r.name.replace(/\.pdf$/i,''),tac:r.eqTac}));
+  const W=760,rh=40,L=170,Rr=120,T=46,H=T+rows.length*rh+34;
+  const mx=Math.max(...rows.map(r=>r.be),...files.map(f=>f.tac))*1.12||40;
+  const X=v=>L+v/mx*(W-L-Rr);
+  let s=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Break-even coverage by sheet size">`;
+  s+=`<text x="0" y="13" font-size="11" fill="${XR}" font-weight="700">BREAK-EVEN COVERAGE \u2014 WHERE SUPPLIES IN OVERTAKES SUPPLIES OUT</text>`;
+  s+=`<text x="0" y="27" font-size="9.5" fill="${GY}">bar = break-even ink-equivalent coverage \u00b7 blue ticks = your files, positioned by their modelled ink cost</text>`;
+  for(let t=0;t<=Math.ceil(mx/10)*10;t+=10){if(t>mx)break;
+    s+=`<line x1="${X(t).toFixed(1)}" y1="${T-8}" x2="${X(t).toFixed(1)}" y2="${H-24}" stroke="${LN}" stroke-dasharray="2 3"/>`;
+    s+=`<text x="${X(t).toFixed(1)}" y="${H-10}" font-size="9.5" fill="${GY}" text-anchor="middle">${t}%</text>`;}
+  rows.forEach((r,i)=>{const y=T+i*rh;
+    s+=`<rect x="${L}" y="${y}" width="${Math.max(X(r.be)-L,1).toFixed(1)}" height="17" fill="${XR}" opacity=".2" rx="1"/>`;
+    s+=`<line x1="${X(r.be).toFixed(1)}" y1="${y-3}" x2="${X(r.be).toFixed(1)}" y2="${y+20}" stroke="${XR}" stroke-width="2.5"/>`;
+    s+=`<text x="${L-9}" y="${y+12}" font-size="10" fill="#2B2B2B" text-anchor="end" font-weight="600">${r.n}</text>`;
+    s+=`<text x="${L-9}" y="${y+24}" font-size="8.5" fill="${GY}" text-anchor="end">${r.mm} \u00b7 ${nf(r.pd,1)} mm</text>`;
+    s+=`<text x="${(X(r.be)+6).toFixed(1)}" y="${y+12}" font-size="10" fill="${XR}" font-weight="700">${nf(r.be,3)}%</text>`;
+    s+=`<text x="${(X(r.be)+6).toFixed(1)}" y="${y+23}" font-size="8.5" fill="${GY}">In wins above</text>`;
+    files.forEach(f=>{if(f.tac<=mx)
+      s+=`<circle cx="${X(f.tac).toFixed(1)}" cy="${y+8}" r="2.6" fill="#134F9E" opacity=".75"><title>${f.n} ${pct(f.tac,4)}</title></circle>`;});});
+  return s+'</svg>';
+}
+function buildRates(){
+  const d=dev(),g=$('rateGrid');
+  if(g.dataset.built)return;
+  g.dataset.built='1';
+  const mk=(lab,obj,key,note)=>{
+    const div=document.createElement('div');
+    div.innerHTML=`<label>${lab}</label>`;
+    const i=document.createElement('input');
+    i.type='number';i.step='0.0001';i.min='0';i.value=obj[key];i.setAttribute('aria-label',lab);
+    i.oninput=()=>{obj[key]=nz(i.value)||0;save();renderAll();};
+    div.appendChild(i);
+    const h=document.createElement('div');h.className='hint';h.textContent=note;div.appendChild(h);
+    g.appendChild(div);};
+  mk('Out \u00b7 Colour (M1)',d.supplies_out,'color','plus measured ink');
+  mk('Out \u00b7 Black (M2)',d.supplies_out,'black','plus measured ink');
+  mk('Out \u00b7 Colour LG (M3)',d.supplies_out,'color_lg','additional click');
+  mk('Out \u00b7 Colour XL (M4)',d.supplies_out,'color_xl','additional click');
+  mk('In \u00b7 Colour (M1)',d.supplies_in,'color','all-inclusive');
+  mk('In \u00b7 Black (M2)',d.supplies_in,'black','all-inclusive');
+  mk('In \u00b7 Colour LG (M3)',d.supplies_in,'color_lg','additional click');
+  mk('In \u00b7 Colour XL (M4)',d.supplies_in,'color_xl','additional click');
+  $('svcBase').value=d.service_base_month;
+  $('svcBase').oninput=()=>{d.service_base_month=nz($('svcBase').value)||0;save();renderAll();};
+}
+$('mvol').addEventListener('input',()=>{MVOL=Math.round(Math.pow(10,+$('mvol').value));renderAll();});
+document.querySelectorAll('.chip.mv').forEach(c=>c.onclick=()=>{
+  MVOL=+c.dataset.n;$('mvol').value=lg(MVOL);renderAll();});
+$('dup').addEventListener('change',renderAll);
+$('esc').addEventListener('change',renderAll);
+
+// ---------- run length ----------
+$('runL').addEventListener('input',()=>{RUN=Math.round(Math.pow(10,+$('runL').value));renderAll();});
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{
+  RUN=+c.dataset.n;$('runL').value=lg(RUN);renderAll();});
+
+// ---------- import ----------
+$('applyJson').onclick=()=>{
+  try{
+    const j=JSON.parse($('jsonIn').value);
+    if(!Array.isArray(j.pages)||!j.pages.length)throw new Error('no pages array');
+    const pages=j.pages.map(p=>{
+      const c=p.coverage_pct||{};
+      if(!('C' in c))throw new Error('page '+p.page+' has no coverage_pct');
+      // Real dimensions when the CLI supplied them - aspect ratio drives the
+      // process direction, which decides M3/M4. Square fallback is a last resort.
+      const a=p.area_m2||0;
+      const w=p.width_pt||Math.sqrt(a)/(0.0254/72);
+      const hh=p.height_pt||Math.sqrt(a)/(0.0254/72);
+      return {w:w,h:hh,
+        cov:Object.fromEntries(CH.map(ch=>[ch,(c[ch]||0)/100])),
+        pres:Object.fromEntries(CH.map(ch=>[ch,(c[ch]||0)>0?1:0]))};});
+    const name=(j.file||j.device||'measured')+' ('+pages.length+'pp)';
+    JOBS=JOBS.filter(x=>x.name!==name);
+    JOBS.push({name,tier:2,model:'legacy',cs:{cmyk:0,rgb:0,gray:0,named:0},pages,tiles:null,ny:0,thumb:null});
+    $('impStatus').textContent='Added \u2014 '+JOBS.length+' job(s) in portfolio.';
+    $('csv').disabled=false;$('json').disabled=false;
+    renderAll();$('tB').click();
+  }catch(e){$('impStatus').textContent='Could not read that JSON: '+e.message;}
+};
+$('clearJson').onclick=()=>{$('jsonIn').value='';$('impStatus').textContent='';};
+
+// ---------- export ----------
+// Saving: inside the Claude artifact viewer use its downloads capability (the viewer
+// confirms each save). Opened as a local file, fall back to a normal browser download.
+let DLNS;
+async function dlns(){if(DLNS!==undefined)return DLNS;
+  try{DLNS=(window.claude&&window.claude.use)?await window.claude.use('downloads'):null;}catch(e){DLNS=null;}return DLNS;}
+async function dl(name,text,type){
+  const d=await dlns();
+  if(d){try{await d.save({filename:name,data:text});say('Saved '+name+'.');}
+    catch(e){const c=e&&e.code;say(c==='declined'?'Save cancelled.':c==='rate_limited'?'A save is already waiting for confirmation.':'Saving is not available here.');}
+    return;}
+  const b=new Blob([text],{type:type||'text/plain'});
+  const u=URL.createObjectURL(b),a=document.createElement('a');
+  a.href=u;a.download=name;a.click();URL.revokeObjectURL(u);}
+$('csv').onclick=()=>{
+  const R=JOBS.map(calc),n=RUN;
+  const head=['file','pages','sheet','area_m2','model','C_pct','M_pct','Y_pct','K_pct',
+    'TAC_pct','ink_ml','C_ml','M_ml','Y_ml','K_ml','cost_per_1000','job_cost','cost_low','cost_high','L_per_100k'];
+  const lines=[head.join(',')].concat(R.map(r=>[
+    '"'+r.name+'"',r.pages,sheetName(r.w,r.h),r.area,'"'+r.modelName+'"',
+    ...CH.map(ch=>r.cov[ch]),r.tac,
+    r.ml==null?'':r.ml*n,...CH.map(ch=>r.mlCh?r.mlCh[ch]*n:''),r.cost==null?'':r.cost*1000,
+    r.cost==null?'':r.cost*n,r.lo==null?'':r.lo*n,
+    r.hi==null?'':r.hi*n,r.lp100k==null?'':r.lp100k].join(',')));
+  lines.push('','impressions_per_job,'+n);
+  lines.push('total_cost,'+R.reduce((s,r)=>s+(r.cost||0)*n,0));
+  lines.push('provenance,'+(JOBS.every(j=>j.model==='v2')?'"Fiery Inkjet v2F emulation, IJP900, curve fitted Oct 2026"':'"Includes imported jobs on the legacy total-ink model"'));
+  dl('ink-portfolio.csv',lines.join('\n'),'text/csv');};
+$('json').onclick=()=>{
+  const R=JOBS.map(calc),n=RUN;
+  dl('ink-portfolio.json',JSON.stringify({
+    device:dev().id,impressions_per_job:n,
+    model:JOBS.every(j=>j.model==='v2')?'Fiery Inkjet v2F emulation':'mixed / legacy',
+    constants:{ink_curve:curveOf(dev()),prices:prices(),legacy_total_ink_ml_per_m2:dev().total_ink_ml_per_m2.value,legacy_blended:dev().blended},
+    total_cost:R.reduce((s,r)=>s+(r.cost||0)*n,0),
+    jobs:R.map(r=>({file:r.name,pages:r.pages,sheet:sheetName(r.w,r.h),tier:r.tier,
+      area_m2:r.area,coverage_pct:Object.fromEntries(CH.map(c=>[c,r.cov[c]])),
+      tac_pct:r.tac,model:r.modelName,ink_ml:r.ml==null?null:r.ml*n,
+      ink_ml_by_colour:r.mlCh?Object.fromEntries(CH.map(c=>[c,r.mlCh[c]*n])):null,
+      job_cost:r.cost==null?null:r.cost*n,
+      litres_per_100k:r.lp100k==null?null:r.lp100k}))
+  },null,2),'application/json');};
+
+// ---------- boot ----------
+load();fillDevices();buildConstants();renderAll();
+if(!PDFJS_OK){$('drop').style.opacity='.55';
+  $('drop').querySelector('strong').textContent='PDF reader unavailable offline';
+  $('drop').querySelector('span').textContent=
+    'pdf.js loads from a CDN on first use. Import Ghostscript-measured JSON instead.';}
+</script>
+<script>
+// Installable app: register the service worker (needs https or localhost).
+if('serviceWorker' in navigator && location.protocol!=='file:'){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
